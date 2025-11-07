@@ -49,15 +49,15 @@
 <body>
   <div class="wrap">
     <h1>Reported speech — proficiency practice (C2)</h1>
-    <p class="lead">This exercise targets advanced (Cambridge Proficiency) learners. Read the brief notes, study the examples and then convert each direct utterance into reported speech. Answers are checked automatically when you pause typing, press Enter, or leave the field. Flexible, idiomatic variations are accepted.</p>
+    <p class="lead">This exercise targets advanced (Cambridge Proficiency) learners. Read the concise notes below, study the model examples and convert each direct utterance into reported speech. Answers are checked automatically when you pause typing, press Enter, or leave the field. Flexible, idiomatic variations are accepted.</p>
 
     <section class="card">
       <h2>Concise reminder</h2>
       <ul>
-        <li>Use a reporting verb (said, told, asked, admitted, declared, insisted, claimed, warned, promised) and usually remove quotation marks.</li>
-        <li>Backshift tenses when the reporting verb is in the past: present → past; present perfect → past perfect; past simple → past perfect (when appropriate); will → would; can → could; may → might.</li>
+        <li>Use a reporting verb (said, told, asked, admitted, declared, warned, promised, insisted) and usually remove quotation marks.</li>
+        <li>Backshift tenses when the reporting verb is in the past: present → past; present perfect → past perfect; past simple → past perfect (when referring to an earlier event); will → would; can → could; may → might.</li>
         <li>Adjust pronouns, demonstratives and time/place expressions: this/these → that/those; today → that day; now → then; here → there.</li>
-        <li>For questions use ask + if/whether for yes/no and ask + wh-word for open questions. For commands and requests use tell/ask + object + to-infinitive or use told/asked to + infinitive forms for polite requests.</li>
+        <li>For questions use ask + if/whether for yes/no and ask + wh-word for open questions. For commands and requests use tell/ask + object + to‑infinitive or use told/asked + to + infinitive for polite structures.</li>
       </ul>
     </section>
 
@@ -79,26 +79,26 @@
 
     <section class="card">
       <h2>Quiz — convert to reported speech (15 items)</h2>
-      <p class="hint">Provide an idiomatic, grammatically correct reported version. The checker allows multiple correct formulations and shows suggested alternatives when relevant.</p>
+      <p class="hint">Provide an idiomatic, grammatically correct reported version. The checker accepts multiple correct formulations and will suggest alternatives when relevant.</p>
       <div class="quiz" id="quiz"></div>
     </section>
 
-    <footer>Designed for high‑level Cambridge proficiency practice: expect complex clauses, modal verbs, reporting of attitudes and nuanced backshifts.</footer>
+    <footer>Designed for Cambridge Proficiency (C2) practice: complex clauses, modal verbs and nuanced backshifts are expected.</footer>
   </div>
 
 <script>
-  // Cambridge Proficiency level quiz items
+  // Cambridge Proficiency level quiz items (15)
   const quizItems = [
     {
       direct: '"I no longer recognise the city," she admitted.',
-      hints: 'admit + that; change pronouns and tense if needed.',
+      hints: 'admit + that; change pronoun and tense.',
       accepts: [/^she admitted( that)? she no longer (recognised|recognized) the city\.?$/i,
-                /^she admitted(?: that)? she no longer (recognises|recognizes) the city\.?$/i],
+                /^she admitted( that)? she no longer (recognises|recognizes) the city\.?$/i],
       alts: ['She admitted (that) she no longer recognised the city.']
     },
     {
       direct: '"I\'ve submitted the manuscript to three journals," he said.',
-      hints: 'present perfect → past perfect (backshift).',
+      hints: 'present perfect → past perfect.',
       accepts: [/^he (said|told( me|them|us)?) (that )?he had submitted the manuscript to three journals\.?$/i],
       alts: ['He said (that) he had submitted the manuscript to three journals.']
     },
@@ -159,40 +159,38 @@
     },
     {
       direct: '"I\'m afraid the evidence is inconclusive," she conceded.',
-      hints: 'concede → admitted/ conceded (that); present → past.',
-      accepts: [/^she conceded( that)? the evidence (was|is) inconclusive\.?$/i,
-                /^she conceded( that)? the evidence had been inconclusive\.?$/i],
+      hints: 'concede → admitted/conceded that; present → past.',
+      accepts: [/^she conceded( that)? the evidence (was|is|had been) inconclusive\.?$/i],
       alts: ['She conceded (that) the evidence was inconclusive.']
     },
     {
       direct: '"You must submit the proposal by Friday," the director insisted.',
-      hints: 'must → had to (modal backshift) or must can remain with caveats; use insisted + that.',
+      hints: 'must → had to; insisted + that.',
       accepts: [/^the director insisted( that)? we had to submit the proposal by friday\.?$/i,
                 /^the director insisted( that)? the proposal had to be submitted by friday\.?$/i],
       alts: ['The director insisted that we had to submit the proposal by Friday.']
     },
     {
       direct: '"I might reconsider my stance," he suggested.',
-      hints: 'might may remain or shift depending on context; suggest + that/infinitive.',
+      hints: 'suggested + that/might; modal retained as might.',
       accepts: [/^he suggested( that)? he might reconsider his stance\.?$/i,
                 /^he suggested he might reconsider his stance\.?$/i],
       alts: ['He suggested (that) he might reconsider his stance.']
     },
     {
       direct: '"If you require clarification, do contact me," she offered.',
-      hints: 'conditional + offer; reported with to-infinitive or if-clause retained with backshift where necessary.',
-      accepts: [/^she offered that if i required clarification i should contact her\.?$/i,
-                /^she offered to be contacted if i required clarification\.?$/i,
-                /^she offered that i should contact her if i required clarification\.?$/i],
-      alts: ['She offered to be contacted if I required clarification.','She offered that I should contact her if I required clarification.']
+      hints: 'offer → offered to; conditional retained in reported form.',
+      accepts: [/^she offered to be contacted if i required clarification\.?$/i,
+                /^she offered that i should contact her if i required clarification\.?$/i,
+                /^she offered that if i required clarification i should contact her\.?$/i],
+      alts: ['She offered to be contacted if I required clarification.']
     },
     {
       direct: '"It is imperative that we re-evaluate the methodology," he asserted.',
-      hints: 'report formal assertion; subjunctive may be rendered as should + infinitive in reported speech.',
-      accepts: [/^he asserted( that)? it was imperative that they re-evaluated the methodology\.?$/i,
-                /^he asserted( that)? it was imperative that they should re-evaluate the methodology\.?$/i,
-                /^he asserted( that)? it was imperative that we should re-evaluate the methodology\.?$/i],
-      alts: ['He asserted that it was imperative that they re-evaluate the methodology.','He asserted that it was imperative that they should re-evaluate the methodology.']
+      hints: 'formal assertion; subjunctive often rendered with should or re-evaluate in past form.',
+      accepts: [/^he asserted( that)? it was imperative that (we|they) re(-)?evaluate the methodology\.?$/i,
+                /^he asserted( that)? it was imperative that (we|they) should re(-)?evaluate the methodology\.?$/i],
+      alts: ['He asserted that it was imperative that they re-evaluate the methodology.']
     }
   ];
 
@@ -219,6 +217,7 @@
     q.appendChild(right);
     quizDiv.appendChild(q);
 
+    // Automatic checking: debounce on input, check on blur/Enter
     const inputEl = document.getElementById('input-'+i);
     let timer = null;
     inputEl.addEventListener('input', () => {
@@ -232,7 +231,7 @@
   function evaluate(i){
     const userEl = document.getElementById('input-'+i);
     const user = userEl.value.trim();
-    const fb = document.getElementById('fb-'+i');
+    const fb = document.getElementById('fb-'+i);
     const altDiv = document.getElementById('alt-'+i);
     fb.innerHTML = ''; altDiv.innerHTML = '';
     userEl.classList.remove('field-ok','field-bad');
