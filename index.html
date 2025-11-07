@@ -1,22 +1,275 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <title>Interactive Quiz</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Reported Speech — Proficiency level practice</title>
+<style>
+  :root{
+    --bg:#f7fbff;
+    --card:#ffffff;
+    --accent:#0b66ff;
+    --good:#e7f9ee;
+    --bad:#fff0f0;
+    --muted:#52606d;
+    --border:#e6eef8;
+  }
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:linear-gradient(180deg,#eef6ff 0%,var(--bg) 100%);
+    color:#07263d;
+    padding:22px;
+  }
+  .wrap{ max-width:1000px; margin:0 auto; }
+  h1{ margin:0 0 8px 0; font-size:26px; }
+  p.lead{ margin:0 0 18px 0; color:var(--muted); font-size:15px; }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; box-shadow:0 10px 30px rgba(10,40,80,0.06); margin-bottom:18px; }
+  h2{ margin:0 0 10px 0; font-size:18px; }
+  ul{ margin:8px 0 14px 20px; color:var(--muted); }
+  .examples{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .example-item{ background:#fbfeff; border:1px solid #eef6ff; padding:12px; border-radius:8px; font-size:15px; }
+  .quiz{ margin-top:6px; }
+  .q{ border-bottom:1px dashed #eef2f8; padding:14px 8px; display:grid; grid-template-columns: 1fr 260px; gap:12px; align-items:start; }
+  .q:last-child{ border-bottom:0; }
+  .direct{ font-weight:700; margin-bottom:8px; font-size:15px; }
+  .hint{ color:var(--muted); font-size:13px; margin-bottom:8px; }
+  input[type="text"]{ width:100%; padding:9px 10px; font-size:15px; border:1px solid #dbe8ff; border-radius:8px; box-sizing:border-box; }
+  .feedback{ margin-top:8px; font-size:14px; }
+  .ok{ background:var(--good); padding:10px; border-radius:8px; border:1px solid #bfe9c6; color:#1b6b34; font-weight:700; }
+  .no{ background:var(--bad); padding:10px; border-radius:8px; border:1px solid #ffb6b6; color:#9d1b1b; font-weight:700; }
+  .alt{ margin-top:8px; font-size:14px; color:#07263d; }
+  code{ background:#f3f7ff; padding:4px 6px; border-radius:4px; font-size:13px; }
+  footer{ margin-top:18px; color:var(--muted); font-size:13px; }
+  @media (max-width:900px){ .examples{ grid-template-columns:1fr; } .q{ grid-template-columns:1fr; } }
+  .field-ok{ background:#f0fbf4; border:1px solid #c8f0cf; }
+  .field-bad{ background:#fff8f8; border:1px solid #ffcfcf; }
+</style>
 </head>
 <body>
-  <h1>HTML Basics Quiz</h1>
-  <form id="quiz-form">
-    <div>
-      <p>1. What does HTML stand for?</p>
-      <input type="radio" name="q1" value="a"> Home Tool Markup Language<br>
-      <input type="radio" name="q1" value="b"> HyperText Markup Language<br>
-      <input type="radio" name="q1" value="c"> Hyperlink Text Management Language<br>
-    </div>
-    <button type="button" onclick="submitQuiz()">Submit</button>
-  </form>
-  <div id="result"></div>
+  <div class="wrap">
+    <h1>Reported speech — proficiency practice (C2)</h1>
+    <p class="lead">This exercise targets advanced (Cambridge Proficiency) learners. Read the brief notes, study the examples and then convert each direct utterance into reported speech. Answers are checked automatically when you pause typing, press Enter, or leave the field. Flexible, idiomatic variations are accepted.</p>
 
-  <script src="script.js"></script>
+    <section class="card">
+      <h2>Concise reminder</h2>
+      <ul>
+        <li>Use a reporting verb (said, told, asked, admitted, declared, insisted, claimed, warned, promised) and usually remove quotation marks.</li>
+        <li>Backshift tenses when the reporting verb is in the past: present → past; present perfect → past perfect; past simple → past perfect (when appropriate); will → would; can → could; may → might.</li>
+        <li>Adjust pronouns, demonstratives and time/place expressions: this/these → that/those; today → that day; now → then; here → there.</li>
+        <li>For questions use ask + if/whether for yes/no and ask + wh-word for open questions. For commands and requests use tell/ask + object + to-infinitive or use told/asked to + infinitive forms for polite requests.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Advanced model examples (direct → reported)</h2>
+      <div class="examples">
+        <div class="example-item"><code>Direct:</code> "I no longer recognise the city," she admitted.<br><code>Reported:</code> She admitted (that) she no longer recognised the city.</div>
+        <div class="example-item"><code>Direct:</code> "I've submitted the manuscript to three journals," he said.<br><code>Reported:</code> He said (that) he had submitted the manuscript to three journals.</div>
+        <div class="example-item"><code>Direct:</code> "We shall need to reassess the assumptions," the professor declared.<br><code>Reported:</code> The professor declared (that) they would need to reassess the assumptions.</div>
+        <div class="example-item"><code>Direct:</code> "Don't disclose the confidential data," she warned the team.<br><code>Reported:</code> She warned the team not to disclose the confidential data.</div>
+        <div class="example-item"><code>Direct:</code> "Why have you altered the conclusion?" he demanded.<br><code>Reported:</code> He demanded to know why I had altered the conclusion.</div>
+        <div class="example-item"><code>Direct:</code> "Have you ever lectured abroad?" they asked the candidate.<br><code>Reported:</code> They asked the candidate whether she had ever lectured abroad.</div>
+        <div class="example-item"><code>Direct:</code> "I am finalising the portfolio this week," she said.<br><code>Reported:</code> She said (that) she was finalising the portfolio that week.</div>
+        <div class="example-item"><code>Direct:</code> "I cannot endorse that claim," the reviewer noted.<br><code>Reported:</code> The reviewer noted (that) he could not endorse that claim.</div>
+        <div class="example-item"><code>Direct:</code> "We have encountered an unforeseen complication," they reported.<br><code>Reported:</code> They reported (that) they had encountered an unforeseen complication.</div>
+        <div class="example-item"><code>Direct:</code> "When will you be available for a meeting?" he asked.<br><code>Reported:</code> He asked when I would be available for a meeting.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quiz — convert to reported speech (15 items)</h2>
+      <p class="hint">Provide an idiomatic, grammatically correct reported version. The checker allows multiple correct formulations and shows suggested alternatives when relevant.</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <footer>Designed for high‑level Cambridge proficiency practice: expect complex clauses, modal verbs, reporting of attitudes and nuanced backshifts.</footer>
+  </div>
+
+<script>
+  // Cambridge Proficiency level quiz items
+  const quizItems = [
+    {
+      direct: '"I no longer recognise the city," she admitted.',
+      hints: 'admit + that; change pronouns and tense if needed.',
+      accepts: [/^she admitted( that)? she no longer (recognised|recognized) the city\.?$/i,
+                /^she admitted(?: that)? she no longer (recognises|recognizes) the city\.?$/i],
+      alts: ['She admitted (that) she no longer recognised the city.']
+    },
+    {
+      direct: '"I\'ve submitted the manuscript to three journals," he said.',
+      hints: 'present perfect → past perfect (backshift).',
+      accepts: [/^he (said|told( me|them|us)?) (that )?he had submitted the manuscript to three journals\.?$/i],
+      alts: ['He said (that) he had submitted the manuscript to three journals.']
+    },
+    {
+      direct: '"We shall need to reassess the assumptions," the professor declared.',
+      hints: 'shall → would; formal reporting verb declared.',
+      accepts: [/^the professor declared( that)? (that )?they would need to reassess the assumptions\.?$/i,
+                /^the professor declared( that)? (that )?we would need to reassess the assumptions\.?$/i],
+      alts: ['The professor declared (that) they would need to reassess the assumptions.']
+    },
+    {
+      direct: '"Don\'t disclose the confidential data," she warned the team.',
+      hints: 'imperative → warned + object + not to-infinitive.',
+      accepts: [/^she warned the team not to disclose the confidential data\.?$/i,
+                /^she warned them not to disclose the confidential data\.?$/i],
+      alts: ['She warned the team not to disclose the confidential data.']
+    },
+    {
+      direct: '"Why have you altered the conclusion?" he demanded.',
+      hints: 'demanded to know + wh-clause; present perfect → past perfect.',
+      accepts: [/^he demanded to know why i had altered the conclusion\.?$/i,
+                /^he demanded to know why (i|you|she|they) had altered the conclusion\.?$/i],
+      alts: ['He demanded to know why I had altered the conclusion.']
+    },
+    {
+      direct: '"Have you ever lectured abroad?" they asked the candidate.',
+      hints: 'yes/no present perfect question → asked whether; ever retained.',
+      accepts: [/^they asked the candidate whether she had ever lectured abroad\.?$/i,
+                /^they asked the candidate if she had ever lectured abroad\.?$/i],
+      alts: ['They asked the candidate whether she had ever lectured abroad.']
+    },
+    {
+      direct: '"I am finalising the portfolio this week," she said.',
+      hints: 'present continuous → past continuous; this week → that week.',
+      accepts: [/^she said( that)? she was finalising the portfolio (this week|that week)\.?$/i,
+                /^she said( that)? she was finalising the portfolio that week\.?$/i],
+      alts: ['She said (that) she was finalising the portfolio that week.']
+    },
+    {
+      direct: '"I cannot endorse that claim," the reviewer noted.',
+      hints: 'cannot → could not; formal verb noted.',
+      accepts: [/^the reviewer noted( that)? he could not endorse that claim\.?$/i,
+                /^the reviewer noted( that)? (that )?he couldn\'t endorse that claim\.?$/i],
+      alts: ['The reviewer noted (that) he could not endorse that claim.']
+    },
+    {
+      direct: '"We have encountered an unforeseen complication," they reported.',
+      hints: 'present perfect → past perfect.',
+      accepts: [/^they reported( that)? they had encountered an unforeseen complication\.?$/i],
+      alts: ['They reported (that) they had encountered an unforeseen complication.']
+    },
+    {
+      direct: '"When will you be available for a meeting?" he asked.',
+      hints: 'future → would; wh-question retained.',
+      accepts: [/^he asked when i would be available for a meeting\.?$/i,
+                /^he asked when (i|you|she|they) would be available for a meeting\.?$/i],
+      alts: ['He asked when I would be available for a meeting.']
+    },
+    {
+      direct: '"I\'m afraid the evidence is inconclusive," she conceded.',
+      hints: 'concede → admitted/ conceded (that); present → past.',
+      accepts: [/^she conceded( that)? the evidence (was|is) inconclusive\.?$/i,
+                /^she conceded( that)? the evidence had been inconclusive\.?$/i],
+      alts: ['She conceded (that) the evidence was inconclusive.']
+    },
+    {
+      direct: '"You must submit the proposal by Friday," the director insisted.',
+      hints: 'must → had to (modal backshift) or must can remain with caveats; use insisted + that.',
+      accepts: [/^the director insisted( that)? we had to submit the proposal by friday\.?$/i,
+                /^the director insisted( that)? the proposal had to be submitted by friday\.?$/i],
+      alts: ['The director insisted that we had to submit the proposal by Friday.']
+    },
+    {
+      direct: '"I might reconsider my stance," he suggested.',
+      hints: 'might may remain or shift depending on context; suggest + that/infinitive.',
+      accepts: [/^he suggested( that)? he might reconsider his stance\.?$/i,
+                /^he suggested he might reconsider his stance\.?$/i],
+      alts: ['He suggested (that) he might reconsider his stance.']
+    },
+    {
+      direct: '"If you require clarification, do contact me," she offered.',
+      hints: 'conditional + offer; reported with to-infinitive or if-clause retained with backshift where necessary.',
+      accepts: [/^she offered that if i required clarification i should contact her\.?$/i,
+                /^she offered to be contacted if i required clarification\.?$/i,
+                /^she offered that i should contact her if i required clarification\.?$/i],
+      alts: ['She offered to be contacted if I required clarification.','She offered that I should contact her if I required clarification.']
+    },
+    {
+      direct: '"It is imperative that we re-evaluate the methodology," he asserted.',
+      hints: 'report formal assertion; subjunctive may be rendered as should + infinitive in reported speech.',
+      accepts: [/^he asserted( that)? it was imperative that they re-evaluated the methodology\.?$/i,
+                /^he asserted( that)? it was imperative that they should re-evaluate the methodology\.?$/i,
+                /^he asserted( that)? it was imperative that we should re-evaluate the methodology\.?$/i],
+      alts: ['He asserted that it was imperative that they re-evaluate the methodology.','He asserted that it was imperative that they should re-evaluate the methodology.']
+    }
+  ];
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  const quizDiv = document.getElementById('quiz');
+
+  quizItems.forEach((item, i) => {
+    const q = document.createElement('div');
+    q.className = 'q';
+    q.id = 'q-'+i;
+
+    const left = document.createElement('div');
+    left.innerHTML = '<div class="direct">Direct: <em>' + esc(item.direct) + '</em></div>'
+                   + '<div class="hint"><strong>Tip:</strong> ' + esc(item.hints) + '</div>'
+                   + '<label>Reported: <input type="text" id="input-'+i+'" placeholder="Write reported speech here" /></label>'
+                   + '<div class="feedback" id="fb-'+i+'"></div>';
+
+    const right = document.createElement('div');
+    right.style.textAlign = 'right';
+    right.innerHTML = '<div class="alt" id="alt-'+i+'"></div>';
+
+    q.appendChild(left);
+    q.appendChild(right);
+    quizDiv.appendChild(q);
+
+    const inputEl = document.getElementById('input-'+i);
+    let timer = null;
+    inputEl.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(()=> evaluate(i), 800);
+    });
+    inputEl.addEventListener('blur', () => evaluate(i));
+    inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); evaluate(i); } });
+  });
+
+  function evaluate(i){
+    const userEl = document.getElementById('input-'+i);
+    const user = userEl.value.trim();
+    const fb = document.getElementById('fb-'+i');
+    const altDiv = document.getElementById('alt-'+i);
+    fb.innerHTML = ''; altDiv.innerHTML = '';
+    userEl.classList.remove('field-ok','field-bad');
+
+    if (!user){
+      fb.innerHTML = '<div class="no">No answer entered.</div>';
+      userEl.classList.add('field-bad');
+      return;
+    }
+
+    const patterns = quizItems[i].accepts;
+    let ok = false;
+    for (const p of patterns){
+      try {
+        if (p.test(user)){
+          ok = true; break;
+        }
+      } catch(e){}
+    }
+
+    if (ok){
+      fb.innerHTML = '<div class="ok">Correct — idiomatic reported speech.</div>';
+      userEl.classList.add('field-ok');
+      if (quizItems[i].alts && quizItems[i].alts.length){
+        altDiv.innerHTML = '<div style="font-size:13px;color:#07263d;"><strong>Possible form(s):</strong><br>' + quizItems[i].alts.map(a => '<code>'+esc(a)+'</code>').join('<br>') + '</div>';
+      }
+    } else {
+      fb.innerHTML = '<div class="no">Not correct or incomplete.</div>';
+      userEl.classList.add('field-bad');
+      if (quizItems[i].alts && quizItems[i].alts.length){
+        altDiv.innerHTML = '<div style="font-size:13px;color:#07263d;"><strong>Suggested answer(s):</strong><br>' + quizItems[i].alts.map(a => '<code>'+esc(a)+'</code>').join('<br>') + '</div>';
+      }
+    }
+  }
+
+  // Focus the first input on load
+  window.addEventListener('load', ()=>{ const el = document.getElementById('input-0'); if (el) el.focus(); });
+</script>
 </body>
 </html>
